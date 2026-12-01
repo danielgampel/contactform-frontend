@@ -23,8 +23,7 @@
 </div>
 <script>
         document.getElementById('contactForm').addEventListener('submit', async function(event) {
-            // This stops the browser from its default behavior of reloading the page on form submission.
-            // We want to handle it ourselves with JavaScript.
+            // Send the form with JavaScript instead of reloading the page.
             event.preventDefault();
  
             const name = document.getElementById('name').value;
@@ -32,17 +31,14 @@
             const phone = document.getElementById('phone').value;
             const responseMessage = document.getElementById('responseMessage');
  
-            // This is the URL of your Backend App Service (the "kitchen")
-            // IMPORTANT: Replace this with the actual URL of your logic layer App Service
+            // API on Azure App Service (logic layer)
             const apiUrl = 'https://contact-form-api-logiclayer-fsgdbnbueqgsedf0.centralus-01.azurewebsites.net/api/contacts';
  
             try {
-                // 'fetch' sends the data to our backend API. We use 'await' because this network
-                // request takes time, and we need to wait for the response.
                 const response = await fetch(apiUrl, {
-                    method: 'POST', // We are sending (POSTing) data.
-                    headers: { 'Content-Type': 'application/json' }, // We're telling the server the data is in JSON format.
-                    body: JSON.stringify({ name, email, phone }) // We convert our JavaScript object to a JSON string.
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone })
                 });
  
                 if (response.ok) {
